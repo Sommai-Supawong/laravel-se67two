@@ -18,6 +18,7 @@ class AdminUserSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'password' => Hash::make('secret'),
+                'email_verified_at' => now(), // Ensure email is verified
             ]
         );
     }

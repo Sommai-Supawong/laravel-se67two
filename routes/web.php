@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProgramController;
+use App\Http\Controllers\NewsController;
 
 // Public routes
 Route::get('/', [PublicController::class, 'index']);
@@ -20,4 +21,10 @@ Route::middleware('auth')->group(function () {
 	Route::get('program', [ProgramController::class, 'edit'])->name('program.edit');
 	// update the single program
 	Route::post('program', [ProgramController::class, 'update'])->name('program.update');
+
+	// News management
+	Route::group(['prefix' => 'admin', 'as' => 'admin.'], function () {
+		Route::resource('news', NewsController::class);
+	});
+	
 });

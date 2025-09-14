@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบประชาสัมพันธ์หลักสูตรวิศวกรรมซอฟต์แวร์</title>
+    <title>Software Engineering</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -16,14 +16,14 @@
         }
 
         .top-header {
-            background-color: #2c3e50;
+            background-color: #870000ff;
             color: white;
             padding: 8px 0;
             font-size: 14px;
         }
 
         .hero-section {
-            background: linear-gradient(135deg, #6c5ce7 0%, #5f3dc4 100%);
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
             color: white;
             padding: 80px 0;
             position: relative;
@@ -69,7 +69,7 @@
 
         .btn-guide {
             background-color: white;
-            color: #6c5ce7;
+            color: #ef4444;
             border: none;
             padding: 12px 30px;
             border-radius: 25px;
@@ -80,7 +80,7 @@
 
         .btn-guide:hover {
             background-color: #f8f9fa;
-            color: #5f3dc4;
+            color: #b91c1c;
             transform: translateY(-2px);
         }
 
@@ -104,7 +104,7 @@
             left: 0;
             width: 60px;
             height: 4px;
-            background: linear-gradient(90deg, #ffd32a 0%, #6c5ce7 100%);
+            background: linear-gradient(90deg, #ffd32a 0%, #ef4444 100%);
             border-radius: 2px;
         }
 
@@ -137,6 +137,71 @@
 
         .info-value {
             color: #6c757d;
+        }
+
+        .news-section {
+            padding: 60px 0;
+            background-color: #f8f9fa;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            height: 100%;
+            border: none;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .news-card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-card-date {
+            font-size: 0.875rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+
+        .news-card-text {
+            font-size: 1rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .news-card a.read-more {
+            text-decoration: none;
+            color: #ef4444;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+        .news-card a.read-more:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -234,6 +299,35 @@
             </div>
         </div>
     </section>
+
+    @if(isset($news) && $news->count() > 0)
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title">ข่าวประชาสัมพันธ์</h2>
+            <div class="row g-4">
+                @foreach($news as $item)
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="news-card">
+                        @if($item->image_path)
+                        <a href="{{ $item->link ?? '#' }}" target="_blank" rel="noopener noreferrer">
+                            <img src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->title }}">
+                        </a>
+                        @endif
+                        <div class="news-card-body">
+                            <h3 class="news-card-title">{{ $item->title }}</h3>
+                            <p class="news-card-date">{{ \Carbon\Carbon::parse($item->published_at)->translatedFormat('j F Y') }}</p>
+                            <p class="news-card-text">{{ Str::limit(strip_tags($item->content), 100) }}</p>
+                            @if($item->link)
+                            <a href="{{ $item->link }}" target="_blank" rel="noopener noreferrer" class="read-more">อ่านเพิ่มเติม &rarr;</a>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
