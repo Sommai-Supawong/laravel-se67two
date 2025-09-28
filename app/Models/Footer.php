@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Footer extends Model
 {
@@ -27,4 +28,50 @@ class Footer extends Model
         'quick_links' => 'array',
         'statistics' => 'array',
     ];
+    
+    /**
+     * Get the first footer record with caching
+     */
+    public static function getFirstWithCache()
+    {
+        return Cache::remember('footer_data', 3600, function () {
+            return self::first();
+        });
+    }
+    
+    /**
+     * Clear the cached footer data
+     */
+    public static function clearCache()
+    {
+        Cache::forget('footer_data');
+    }
+    
+    /**
+     * Override the save method to clear cache after saving
+     */
+    public function save(array $options = [])
+    {
+        $result = parent::save($options);
+        
+        if ($result) {
+            self::clearCache();
+        }
+        
+        return $result;
+    }
+    
+    /**
+     * Override the update method to clear cache after updating
+     */
+    public function update(array $attributes = [], array $options = [])
+    {
+        $result = parent::update($attributes, $options);
+        
+        if ($result) {
+            self::clearCache();
+        }
+        
+        return $result;
+    }
 }

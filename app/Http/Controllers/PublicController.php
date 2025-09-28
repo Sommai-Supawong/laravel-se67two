@@ -37,8 +37,8 @@ class PublicController extends Controller
         // Get slider data
         $sliders = Slider::orderBy('order')->get();
         
-        // Get footer data
-        $footer = Footer::first();
+        // Get footer data with caching
+        $footer = Footer::getFirstWithCache();
 
 		return view('index', compact(
             'program', 

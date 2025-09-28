@@ -12,6 +12,16 @@
         </div>
     @endif
 
+    @if($errors->any())
+        <div class="alert success" style="background: var(--error-bg); color: var(--error-text);">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <div class="admin-content">
         <div class="card">
             <div class="card-header">
