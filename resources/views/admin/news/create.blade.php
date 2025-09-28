@@ -28,8 +28,14 @@
         </div>
 
         <div class="form-row">
-            <label for="image">Image</label>
+            <label for="image">Upload Image</label>
             <input id="image" name="image" type="file" accept="image/*">
+        </div>
+
+        <div class="form-row">
+            <label for="image_url">Or Enter Image URL</label>
+            <input id="image_url" name="image_url" type="url" value="{{ old('image_url') }}" placeholder="https://example.com/image.jpg">
+            <small class="form-text">Enter an image URL if you prefer to use an external image instead of uploading</small>
         </div>
 
         <div class="form-row">

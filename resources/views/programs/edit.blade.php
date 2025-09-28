@@ -1,66 +1,179 @@
 @extends('layouts.app')
 
 @section('content')
-    <h2>Edit Program</h2>
+<div class="admin-header">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h2 style="margin: 0; font-size: 24px; color: #1e293b;">แก้ไขข้อมูลหลักสูตร</h2>
+        <div style="display: flex; gap: 12px;">
+            <a href="{{ url('/') }}" class="btn secondary" style="display: flex; align-items: center; gap: 8px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5z"/>
+                </svg>
+                กลับหน้าหลัก
+            </a>
+        </div>
+    </div>
+</div>
 
-    @if($errors->any())
-        <div style="padding:10px;background:#fff1f2;border:1px solid #fecaca;color:#7f1d1d;border-radius:6px;margin-bottom:12px">
-            <strong>มีข้อผิดพลาด:</strong>
-            <ul style="margin:6px 0 0 18px">
+@if($errors->any())
+    <div style="padding: 16px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 8px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+        </svg>
+        <div>
+            <strong style="display: block; margin-bottom: 8px;">มีข้อผิดพลาดในการบันทึกข้อมูล:</strong>
+            <ul style="margin: 0; padding-left: 20px;">
                 @foreach($errors->all() as $err)
-                    <li>{{ $err }}</li>
+                    <li style="margin-bottom: 4px;">{{ $err }}</li>
                 @endforeach
             </ul>
         </div>
-    @endif
+    </div>
+@endif
 
-    <form method="POST" action="{{ route('program.update') }}">
-        @csrf
+@if(session('success'))
+    <div class="session-success" style="display: flex; align-items: flex-start; gap: 12px; padding: 16px; margin-bottom: 24px;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+        </svg>
+        <div>{{ session('success') }}</div>
+    </div>
+@endif
 
-        <div class="stack-2col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-            <div>
-                <div class="form-row">
-                    <label for="program_name_th">Name (TH)</label>
-                    <input id="program_name_th" name="program_name_th" value="{{ old('program_name_th', $program->program_name_th) }}" required placeholder="ชื่อหลักสูตร (ไทย)">
-                </div>
-                <div class="form-row">
-                    <label for="degree_th">Degree (TH)</label>
-                    <input id="degree_th" name="degree_th" value="{{ old('degree_th', $program->degree_th) }}" placeholder="ปริญญา (ไทย)">
-                </div>
-                <div class="form-row">
-                    <label for="credits_required">Credits Required</label>
-                    <input id="credits_required" name="credits_required" type="number" min="0" value="{{ old('credits_required', $program->credits_required) }}" placeholder="เช่น 120">
-                </div>
-                <div class="form-row">
-                    <label for="language_th">Language (TH)</label>
-                    <input id="language_th" name="language_th" value="{{ old('language_th', $program->language_th) }}" placeholder="เช่น ไทย / อังกฤษ">
-                </div>
+<form method="POST" action="{{ route('program.update') }}" style="background: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); padding: 24px; margin-bottom: 24px;">
+    @csrf
+    
+    <div style="margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0 0 12px 0; font-size: 18px; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z"/>
+            </svg>
+            ข้อมูลพื้นฐานของหลักสูตร
+        </h3>
+        <p style="margin: 0; color: #64748b; font-size: 14px;">ข้อมูลทั่วไปเกี่ยวกับหลักสูตร</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 32px;">
+        <div>
+            <div class="form-row">
+                <label for="program_name_th" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 4a.5.5 0 0 1 .5.5V6H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V7H6a.5.5 0 0 1 0-1h1.5V4.5A.5.5 0 0 1 8 4z"/>
+                        <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2z"/>
+                        <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1z"/>
+                    </svg>
+                    ชื่อหลักสูตร (ภาษาไทย)
+                </label>
+                <input id="program_name_th" name="program_name_th" value="{{ old('program_name_th', $program->program_name_th) }}" required placeholder="เช่น วิศวกรรมซอฟต์แวร์" style="padding: 12px 16px;">
             </div>
-
-            <div>
-                <div class="form-row">
-                    <label for="program_name_en">Name (EN)</label>
-                    <input id="program_name_en" name="program_name_en" value="{{ old('program_name_en', $program->program_name_en) }}">
-                </div>
-                <div class="form-row">
-                    <label for="degree_en">Degree (EN)</label>
-                    <input id="degree_en" name="degree_en" value="{{ old('degree_en', $program->degree_en) }}">
-                </div>
-                <div class="form-row">
-                    <label for="tuition_fee">Tuition Fee</label>
-                    <textarea id="tuition_fee" name="tuition_fee" placeholder="รายละเอียดค่าเล่าเรียน">{{ old('tuition_fee', $program->tuition_fee) }}</textarea>
-                </div>
-                <div class="form-row">
-                    <label for="curriculum_year">Curriculum Year</label>
-                    <input id="curriculum_year" name="curriculum_year" value="{{ old('curriculum_year', $program->curriculum_year) }}" placeholder="ปีหลักสูตร เช่น 2565">
-                </div>
+            
+            <div class="form-row">
+                <label for="program_name_en" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 4a.5.5 0 0 1 .5.5V6H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V7H6a.5.5 0 0 1 0-1h1.5V4.5A.5.5 0 0 1 8 4z"/>
+                        <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2z"/>
+                        <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1z"/>
+                    </svg>
+                    ชื่อหลักสูตร (ภาษาอังกฤษ)
+                </label>
+                <input id="program_name_en" name="program_name_en" value="{{ old('program_name_en', $program->program_name_en) }}" placeholder="เช่น Software Engineering" style="padding: 12px 16px;">
+            </div>
+            
+            <div class="form-row">
+                <label for="curriculum_year" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"/>
+                    </svg>
+                    ปีหลักสูตร
+                </label>
+                <input id="curriculum_year" name="curriculum_year" value="{{ old('curriculum_year', $program->curriculum_year) }}" placeholder="เช่น 2565" style="padding: 12px 16px;">
             </div>
         </div>
-
-        <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
-            <button class="btn" type="submit">Save changes</button>
-            <a href="{{ url('/') }}" class="btn secondary">Cancel</a>
+        
+        <div>
+            <div class="form-row">
+                <label for="degree_th" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.96 7a.5.5 0 0 1-.59.24l-5.5-2a.5.5 0 0 1 .18-.97l5.5 2a.5.5 0 0 1 .41.47v.51l-6.5 3v-2.5a.5.5 0 0 1 .5-.5.5.5 0 0 1 .5.5v2.49l5.5-2.5v-1.5l-5.5 2.5V8.5a.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5.5.5 0 0 1 .5.5v1.91l6.5-3v2.5a.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5v-2.49l-5.5 2.5V8.5a.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5.5.5 0 0 1 .5.5v1.91l6.5-3V7.5z"/>
+                    </svg>
+                    ชื่อปริญญา (ภาษาไทย)
+                </label>
+                <input id="degree_th" name="degree_th" value="{{ old('degree_th', $program->degree_th) }}" placeholder="เช่น วิศวกรรมศาสตรบัณฑิต" style="padding: 12px 16px;">
+            </div>
+            
+            <div class="form-row">
+                <label for="degree_en" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M12.96 7a.5.5 0 0 1-.59.24l-5.5-2a.5.5 0 0 1 .18-.97l5.5 2a.5.5 0 0 1 .41.47v.51l-6.5 3v-2.5a.5.5 0 0 1 .5-.5.5.5 0 0 1 .5.5v2.49l5.5-2.5v-1.5l-5.5 2.5V8.5a.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5.5.5 0 0 1 .5.5v1.91l6.5-3v2.5a.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5v-2.49l-5.5 2.5V8.5a.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5.5.5 0 0 1 .5.5v1.91l6.5-3V7.5z"/>
+                    </svg>
+                    ชื่อปริญญา (ภาษาอังกฤษ)
+                </label>
+                <input id="degree_en" name="degree_en" value="{{ old('degree_en', $program->degree_en) }}" placeholder="เช่น Bachelor of Engineering" style="padding: 12px 16px;">
+            </div>
+            
+            <div class="form-row">
+                <label for="language_th" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M0 0h16v3H0V0zm0 5h16v3H0V5zm0 5h16v3H0v-3z"/>
+                    </svg>
+                    ภาษาที่ใช้ในการเรียน
+                </label>
+                <input id="language_th" name="language_th" value="{{ old('language_th', $program->language_th) }}" placeholder="เช่น ไทย / อังกฤษ" style="padding: 12px 16px;">
+            </div>
         </div>
-    </form>
+    </div>
+    
+    <div style="margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+        <h3 style="margin: 0 0 12px 0; font-size: 18px; color: #0f172a; display: flex; align-items: center; gap: 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M4 10.781c.148 1.667 1.513 2.85 3.096 3.832.451.282.903.556 1.356.822.47.277.942.551 1.416.816.137.077.275.153.414.229.139.076.278.152.418.228.482.264.966.528 1.452.788.973.52 1.946 1.033 2.92 1.538l-.39 1.17a.5.5 0 0 1-.471.353h-5.11a.5.5 0 0 1-.47-.35L4 10.781zm6.85-.772c.147-.084.293-.169.438-.256.145-.087.288-.176.43-.267.284-.182.564-.37 1.116-.757.552-.387 1.105-.78 1.658-1.173.553-.393 1.106-.786 1.658-1.173.277-.196.552-.393.825-.59.273-.197.543-.393.811-.59.536-.393 1.067-.78 1.591-1.157.524-.377 1.043-.743 1.552-1.096.509-.353 1.009-.69 1.497-1.007.244-.159.485-.314.722-.465.237-.151.47-.3.699-.443.229-.143.453-.28.673-.41.22-.13.435-.253.645-.37.21-.117.415-.227.615-.33.2-.103.394-.2.583-.293.189-.093.373-.18.551-.26.178-.08.35-.153.516-.22.166-.067.326-.127.48-.18.154-.053.302-.099.443-.138.141-.039.275-.07.402-.093.127-.023.247-.038.36-.046.113-.008.219-.008.318-.001.099.007.19.023.273.047.083.024.158.057.225.098.067.041.125.09.174.147.049.057.088.122.116.193.028.071.045.148.05.229.005.081-.002.165-.02.25-.018.085-.046.172-.084.26-.038.088-.086.176-.143.264-.057.088-.124.175-.2.26-.076.085-.161.168-.254.248-.093.08-.195.157-.304.23-.109.073-.226.143-.349.208-.123.065-.253.125-.388.18-.135.055-.275.104-.42.148-.145.044-.295.082-.448.114-.153.032-.31.058-.469.077-.159.019-.32.032-.482.037-.162.005-.325.002-.488-.009-.163-.011-.325-.03-.486-.057-.161-.027-.32-.063-.477-.107-.157-.044-.311-.096-.461-.156-.15-.06-.296-.128-.437-.203-.141-.075-.277-.158-.408-.247-.131-.089-.256-.185-.375-.287-.119-.102-.232-.21-.338-.324-.106-.114-.205-.234-.297-.359-.092-.125-.177-.255-.254-.39-.077-.135-.146-.275-.207-.419-.061-.144-.114-.292-.159-.443-.045-.151-.082-.305-.11-.462-.028-.157-.048-.316-.06-.477-.012-.161-.016-.323-.012-.486.004-.163.017-.326.039-.488.022-.162.053-.323.093-.482.04-.159.089-.316.147-.47.058-.154.125-.305.2-.451.075-.146.158-.288.25-.424.092-.136.192-.267.3-.392.108-.125.224-.244.347-.357.123-.113.253-.22.39-.32.137-.1.28-.193.429-.279.149-.086.303-.165.462-.236.159-.071.322-.135.489-.191.167-.056.337-.105.51-.146.173-.041.349-.074.527-.099.178-.025.358-.042.54-.051.182-.009.365-.009.549 0 .184.009.367.027.549.054.182.027.362.063.54.108.178.045.354.099.527.161.173.062.343.132.51.21.167.078.33.164.489.257.159.093.313.193.462.299.149.106.292.219.429.337.137.118.267.242.39.371.123.129.239.263.347.401.108.138.208.28.3.426.092.146.175.296.247.45.072.154.134.311.186.472.052.161.094.325.125.491.031.166.052.334.063.503.011.169.011.339 0 .509-.011.17-.032.338-.063.504-.031.166-.073.33-.125.491-.052.161-.114.318-.186.472-.072.154-.155.304-.247.45-.092.146-.192.288-.3.426-.108.138-.224.272-.347.401-.123.129-.253.253-.39.371-.137.118-.279.231-.429.337-.149.106-.303.206-.462.299-.159.093-.322.179-.489.257-.167.078-.337.148-.51.21-.173.062-.349.116-.527.161-.178.045-.358.081-.54.108-.182.027-.365.045-.549.054-.184.009-.367.009-.549 0-.182-.009-.362-.026-.54-.051-.178-.025-.354-.058-.527-.099-.173-.042-.343-.091-.51-.146-.167-.055-.33-.119-.489-.191-.159-.072-.313-.151-.462-.236-.149-.085-.292-.178-.429-.279-.137-.1-.267-.207-.39-.32-.123-.113-.239-.232-.347-.357-.108-.125-.208-.256-.3-.392-.092-.136-.175-.278-.25-.424-.075-.146-.142-.297-.2-.451-.058-.154-.107-.311-.147-.47-.04-.159-.071-.32-.093-.482-.022-.162-.035-.325-.039-.488-.004-.163 0-.325.012-.486.012-.161.032-.32.06-.477.028-.157.065-.311.11-.462.045-.151.098-.299.159-.443.061-.144.13-.284.207-.419.077-.135.158-.265.254-.39.096-.125.199-.245.304-.359.105-.114.218-.222.338-.324.12-.102.245-.196.375-.287.13-.09.267-.173.408-.247.141-.075.287-.143.437-.203.15-.06.304-.112.461-.156.157-.044.316-.08.477-.107.161-.027.323-.046.486-.057.163-.011.326-.014.488-.009.162.005.323.018.482.037.159.019.316.045.469.077.153.032.303.07.448.114.145.044.285.093.42.148.135.055.265.115.388.18.123.065.24.135.349.208.109.073.211.15.304.23.093.08.178.163.254.248.076.085.143.172.2.26.057.088.105.176.143.264.038.088.066.175.084.26.018.085.025.169.02.25-.005.081-.022.158-.05.229-.028.071-.067.136-.116.193-.049.057-.107.106-.174.147-.067.041-.142.074-.225.098-.083.024-.174.04-.273.047-.099.007-.205.007-.318-.001-.113-.008-.223-.023-.33-.046-.107-.023-.211-.054-.313-.093-.102-.039-.199-.085-.292-.138-.093-.053-.182-.113-.265-.179-.083-.066-.161-.138-.233-.215-.072-.077-.138-.16-.197-.247-.059-.087-.111-.18-.156-.276-.045-.096-.083-.196-.114-.299-.031-.103-.055-.21-.072-.318-.017-.108-.027-.219-.03-.331-.003-.112.001-.225.011-.337.01-.112.027-.223.05-.333.023-.11.053-.217.089-.322.036-.105.078-.207.125-.306.047-.099.099-.195.156-.287.057-.092.119-.18.185-.264.066-.084.136-.164.21-.239.074-.075.151-.146.232-.212.081-.066.165-.127.252-.183.087-.056.176-.107.268-.153.092-.046.186-.087.282-.122.096-.035.193-.065.291-.09.098-.025.197-.045.296-.06.099-.015.199-.025.299-.03.1-.005.2-.005.3 0 .1.005.2.015.3.01.1.025.2.045.3.02.1.045.2.075.3.03.1.065.2.1.3.035.1.075.2.12.3.045.1.095.2.15.3.055.1.115.2.18.3.065.1.135.2.21.3.075.1.155.2.24.3.085.1.175.2.27.3.095.1.195.2.3.3.105.1.215.2.33.3.115.1.235.2.36.3.125.1.255.2.39.3.135.1.275.2.42.3.145.1.295.2.45.3.155.1.315.2.48.3.165.1.335.2.51.3.175.1.355.2.54.3.185.1.375.2.57.3.195.1.395.2.6.3.205.1.415.2.63.3.215.1.435.2.66.3.225.1.455.2.69.3.235.1.475.2.72.3.245.1.495.2.75.3.255.1.515.2.78.3.265.1.535.2.81.3.275.1.555.2.84.3.285.1.575.2.87.3.295.1.595.2.9.3.305.1.615.2.93.3.315.1.635.2.96.3.325.1.655.2.99.3.335.1.675.2 1.02.3.345.1.695.2 1.05.3.355.1.715.2 1.08.3.365.1.735.2 1.11.3.375.1.755.2 1.14.3.385.1.775.2 1.17.3.395.1.795.2 1.2.3.405.1.815.2 1.23.3.415.1.835.2 1.26.3.425.1.855.2 1.29.3.435.1.875.2 1.32.3.445.1.895.2 1.35.3.455.1.915.2 1.38.3.465.1.935.2 1.41.3.475.1.955.2 1.44.3.485.1.975.2 1.47.3.495.1.995.2 1.5.3.505.1 1.015.2 1.53.3.515.1 1.035.2 1.56.3.525.1 1.055.2 1.59.3.535.1 1.075.2 1.62.3.545.1 1.095.2 1.65.3.555.1 1.115.2 1.68.3.565.1 1.135.2 1.71.3.575.1 1.155.2 1.74.3.585.1 1.175.2 1.77.3.595.1 1.195.2 1.8.3.605.1 1.215.2 1.83.3.615.1 1.235.2 1.86.3.625.1 1.255.2 1.89.3.635.1 1.275.2 1.92.3.645.1 1.295.2 1.95.3.655.1 1.315.2 1.98.3.665.1 1.335.2 2.01.3.675.1 1.355.2 2.04.3.685.1 1.375.2 2.07.3.695.1 1.395.2 2.1.3.705.1 1.415.2 2.13.3.715.1 1.435.2 2.16.3.725.1 1.455.2 2.19.3.735.1 1.475.2 2.22.3.745.1 1.495.2 2.25.3.755.1 1.515.2 2.28.3.765.1 1.535.2 2.31.3.775.1 1.555.2 2.34.3.785.1 1.575.2 2.37.3.795.1 1.595.2 2.4.3.805.1 1.615.2 2.43.3.815.1 1.635.2 2.46.3.825.1 1.655.2 2.49.3.835.1 1.675.2 2.52.3.845.1 1.695.2 2.55.3.855.1 1.715.2 2.58.3.865.1 1.735.2 2.61.3.875.1 1.755.2 2.64.3.885.1 1.775.2 2.67.3.895.1 1.795.2 2.7.3.905.1 1.815.2 2.73.3.915.1 1.835.2 2.76.3.925.1 1.855.2 2.79.3.935.1 1.875.2 2.82.3.945.1 1.895.2 2.85.3.955.1 1.915.2 2.88.3.965.1 1.935.2 2.91.3.975.1 1.955.2 2.94.3.985.1 1.975.2 2.97.3.995.1 1.995.2 3 .3.1.1.2.2.3.3z"/>
+            </svg>
+            ข้อมูลการศึกษาและการเงิน
+        </h3>
+        <p style="margin: 0; color: #64748b; font-size: 14px;">ข้อมูลเกี่ยวกับหน่วยกิตและค่าใช้จ่าย</p>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+        <div>
+            <div class="form-row">
+                <label for="credits_required" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zm.995-8.901a1 1 0 1 1-1.99 0A5.01 5.01 0 0 1 3 7V4a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v1h1V4a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v3a5.01 5.01 0 0 1-4.005 4.999z"/>
+                    </svg>
+                    หน่วยกิตที่ต้องใช้
+                </label>
+                <input id="credits_required" name="credits_required" type="number" min="0" value="{{ old('credits_required', $program->credits_required) }}" placeholder="เช่น 120" style="padding: 12px 16px;">
+            </div>
+        </div>
+        
+        <div>
+            <div class="form-row">
+                <label for="tuition_fee" style="display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM4 7a4 4 0 0 1 8 0c0 1.82-1.86 3.5-4 3.5S4 8.82 4 7z"/>
+                        <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm0 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/>
+                    </svg>
+                    รายละเอียดค่าเล่าเรียน
+                </label>
+                <textarea id="tuition_fee" name="tuition_fee" placeholder="รายละเอียดค่าเล่าเรียน เช่น ค่าธรรมเนียมการศึกษา ค่าลงทะเบียน ฯลฯ" style="padding: 12px 16px; min-height: 120px;">{{ old('tuition_fee', $program->tuition_fee) }}</textarea>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 16px;">
+        <a href="{{ url('/') }}" class="btn secondary" style="padding: 12px 24px; display: flex; align-items: center; gap: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm3.5 7.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5z"/>
+            </svg>
+            ยกเลิก
+        </a>
+        <button class="btn" type="submit" style="padding: 12px 24px; display: flex; align-items: center; gap: 8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 3.218l-3.178 4.995L15.314.037a.5.5 0 0 0-.54-.11L6.636 3.218Z"/>
+            </svg>
+            บันทึกข้อมูล
+        </button>
+    </div>
+</form>
 @endsection
 

@@ -29,15 +29,34 @@
         </div>
 
         <div class="form-row">
-            <label for="image">Image</label>
+            <label for="image">Upload New Image</label>
             <input id="image" name="image" type="file" accept="image/*">
-            @if ($news->image_path)
+            @if ($news->image_path && $news->image_type === 'local')
                 <div style="margin-top: 8px;">
                     <img src="{{ asset('storage/' . $news->image_path) }}" alt="Current Image" style="max-width: 200px; height: auto;">
                     <p style="font-size: 0.9em; color: #555;">Current image. Upload a new one to replace it.</p>
                 </div>
+            @elseif($news->image_path && $news->image_type === 'url')
+                <div style="margin-top: 8px;">
+                    <img src="{{ $news->image_path }}" alt="Current Image" style="max-width: 200px; height: auto;">
+                    <p style="font-size: 0.9em; color: #555;">Current image from URL. Upload a new one to replace it.</p>
+                </div>
             @endif
         </div>
+
+        <div class="form-row">
+            <label for="image_url">Or Enter New Image URL</label>
+            <input id="image_url" name="image_url" type="url" value="{{ old('image_url', $news->image_type === 'url' ? $news->image_path : '') }}" placeholder="https://example.com/image.jpg">
+            <small class="form-text">Enter an image URL if you prefer to use an external image instead of uploading</small>
+        </div>
+
+        @if ($news->image_path)
+            <div class="form-row">
+                <label>
+                    <input type="checkbox" name="remove_image" value="1"> Remove current image
+                </label>
+            </div>
+        @endif
 
         <div class="form-row">
             <label for="link">External Link (Optional)</label>

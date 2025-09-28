@@ -28,7 +28,7 @@ class ProgramController extends Controller
             'degree_en' => ['nullable','string','max:255'],
             'credits_required' => ['nullable','integer','min:0'],
             'language_th' => ['nullable','string','max:255'],
-            'tuition_fee' => ['nullable','string','max:255'],
+            'tuition_fee' => ['nullable','string'],
             'curriculum_year' => ['nullable','string','max:50'],
         ]);
 
@@ -40,6 +40,6 @@ class ProgramController extends Controller
         }
 
         // update timestamp already handled by Eloquent
-        return redirect()->route('program.edit')->with('success', 'Program saved');
+        return redirect()->route('program.edit')->with('success', 'บันทึกข้อมูลหลักสูตรเรียบร้อยแล้ว');
     }
 }

@@ -34,12 +34,18 @@ class NewsController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image_url' => 'nullable|url',
             'link' => 'nullable|url',
             'published_at' => 'required|date',
         ]);
 
+        // Handle image upload or URL
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('news', 'public');
+            $data['image_type'] = 'local';
+        } elseif ($request->filled('image_url')) {
+            $data['image_path'] = $request->input('image_url');
+            $data['image_type'] = 'url';
         }
 
         News::create($data);
@@ -74,16 +80,33 @@ class NewsController extends Controller
             'title' => 'required|string|max:255',
             'content' => 'required|string',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'image_url' => 'nullable|url',
             'link' => 'nullable|url',
             'published_at' => 'required|date',
         ]);
 
+        // Handle image upload or URL
         if ($request->hasFile('image')) {
-            // Delete old image
-            if ($news->image_path) {
+            // Delete old image if it was a local file
+            if ($news->image_path && $news->image_type === 'local') {
                 Storage::disk('public')->delete($news->image_path);
             }
             $data['image_path'] = $request->file('image')->store('news', 'public');
+            $data['image_type'] = 'local';
+        } elseif ($request->filled('image_url')) {
+            // Delete old image if it was a local file
+            if ($news->image_path && $news->image_type === 'local') {
+                Storage::disk('public')->delete($news->image_path);
+            }
+            $data['image_path'] = $request->input('image_url');
+            $data['image_type'] = 'url';
+        } elseif ($request->has('remove_image') && $request->boolean('remove_image')) {
+            // Delete old image if it was a local file
+            if ($news->image_path && $news->image_type === 'local') {
+                Storage::disk('public')->delete($news->image_path);
+            }
+            $data['image_path'] = null;
+            $data['image_type'] = 'local'; // default value, but image_path is null
         }
 
         $news->update($data);
