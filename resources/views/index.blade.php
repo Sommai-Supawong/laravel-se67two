@@ -425,8 +425,8 @@
 
     <section class="hero-section">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-7">
+            <div class="row">
+                <div class="col-12">
                     <h1 class="hero-title">{{ $program->program_name_th ?? 'ยังไม่ได้ตั้งค่าหลักสูตร' }}</h1>
                     <h2 class="hero-subtitle">{{ $program->program_name_en ?? '' }}</h2>
                     <p class="hero-description">
@@ -436,7 +436,7 @@
                     <div style="display:flex;gap:15px;flex-wrap:wrap">
                         <button class="btn btn-guide"><i class="fas fa-book me-2"></i>คู่มือหลักสูตร</button>
                         @auth
-                            <a href="{{ route('program.edit') }}" class="btn btn-outline-light"><i class="fas fa-edit me-2"></i>แก้ไขหลักสูตร</a>
+                            <a href="{{ route('program.edit') }}"" class="btn btn-outline-light"><i class="fas fa-edit me-2"></i>แก้ไขหลักสูตร</a>
                         @endauth
                     </div>
                     @if(isset($updatedAt))
@@ -445,47 +445,56 @@
                         </div>
                     @endif
                 </div>
-                <div class="col-lg-5 d-none d-lg-block">
-                    <!-- Slider Carousel -->
-                    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
-                        @if(isset($sliders) && $sliders->count() > 0)
-                        <div class="carousel-indicators">
-                            @foreach($sliders as $key => $slider)
-                                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ $key }}" class="{{ $key == 0 ? 'active' : '' }}" aria-current="true" aria-label="Slide {{ $key+1 }}"></button>
-                            @endforeach
-                        </div>
-                        <div class="carousel-inner rounded-3 overflow-hidden">
-                            @foreach($sliders as $key => $slider)
-                            <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
-                                <a href="{{ $slider->url }}" target="_blank">
-                                    <img src="{{ $slider->image_url }}" class="d-block w-100" alt="{{ $slider->title }}" style="height: 350px; object-fit: cover;">
-                                </a>
-                                <div class="carousel-caption d-none d-md-block">
-                                    <h5 class="text-white">{{ $slider->title }}</h5>
-                                </div>
-                            </div>
-                            @endforeach
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                        @else
-                        <!-- Fallback content when no sliders exist -->
-                        <div class="text-center p-4" style="background:rgba(255,255,255,0.1);border-radius:20px;">
-                            <i class="fas fa-laptop-code" style="font-size:5rem;color:white;margin-bottom:20px"></i>
-                            <h3 style="color:white;font-weight:600">เรียนรู้.สร้างสรรค์.พัฒนา</h3>
-                            <p style="color:rgba(255,255,255,0.8);margin-top:15px">
-                                สร้างนวัตกรรมเพื่ออนาคตของประเทศ
-                            </p>
-                        </div>
-                        @endif
-                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slider Section -->
+    <section class="section" style="padding: 20px 0; background-color: #f8f9fa;">
+        <div class="container">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+                @if(isset($sliders) && $sliders->count() > 0)
+                <div class="carousel-indicators">
+                    @foreach($sliders as $key => $slider)
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ $key }}" class="{{ $key == 0 ? 'active' : '' }}" aria-current="true" aria-label="Slide {{ $key+1 }}"></button>
+                    @endforeach
                 </div>
+                <div class="carousel-inner rounded-3 overflow-hidden">
+                    @foreach($sliders as $key => $slider)
+                    <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
+                        <a href="{{ $slider->url }}"" target="_blank">
+                            <img src="{{ $slider->image_url }}" class="d-block w-100" alt="{{ $slider->title }}" style="height: 500px; object-fit: cover;">
+                        </a>
+                        <div class="carousel-caption" style="background: rgba(0, 0, 0, 0.5); padding: 20px; border-radius: 10px; bottom: 0; left: 50%; transform: translateX(-50%); width: 90%;">
+                            <h3 class="text-white mb-2">{{ $slider->title }}</h3>
+                            <p class="text-white mb-0">{{ $slider->url }}</p>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+                @else
+                <!-- Fallback content when no sliders exist -->
+                <div class="text-center p-5" style="background: white; border-radius: 20px;">
+                    <i class="fas fa-laptop-code" style="font-size:5rem;color:#870000;margin-bottom:20px"></i>
+                    <h3 style="color:#870000;font-weight:600">ยินดีต้อนรับสู่หลักสูตรวิศวกรรมซอฟต์แวร์</h3>
+                    <p style="color:#64748b;margin-top:15px">
+                        ยังไม่มีข้อมูลสไลเดอร์ในขณะนี้
+                    </p>
+                    @auth
+                    <a href="{{ route('admin.sliders.index') }}" class="btn btn-guide mt-3" style="background-color: #870000; color: white;">
+                        <i class="fas fa-plus me-2"></i>เพิ่มสไลเดอร์
+                    </a>
+                    @endauth
+                </div>
+                @endif
             </div>
         </div>
     </section>

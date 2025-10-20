@@ -14,6 +14,9 @@
         </div>
     </div>
 </div>
+        </div>
+    </div>
+</div>
 
 @if($errors->any())
     <div style="padding: 16px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 8px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
