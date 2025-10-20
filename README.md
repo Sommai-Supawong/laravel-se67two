@@ -1,68 +1,188 @@
-# PR-SENPRU-LAB
-Lab repository for PR-SENPRU (created via MCP)
+# ระบบประชาสัมพันธ์หลักสูตรวิศวกรรมซอฟต์แวร์
 
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+ระบบเว็บไซต์สำหรับแสดงข้อมูลหลักสูตร ข่าวสาร และกิจกรรมต่างๆ ของหลักสูตรวิศวกรรมซอฟต์แวร์ ซึ่งมีทั้งส่วนของผู้ใช้งานทั่วไปและส่วนของผู้ดูแลระบบ
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## คุณลักษณะเด่น
 
-## About Laravel
+- การแสดงผลข้อมูลหลักสูตรอย่างครบถ้วน
+- ระบบจัดการสไลเดอร์ที่แสดงที่ด้านบนของเว็บไซต์
+- ระบบจัดการข่าวสาร
+- ระบบแสดงข้อมูลอาจารย์ประจำหลักสูตร
+- ระบบแสดงข้อมูลห้องปฏิบัติการ
+- ระบบแสดงข้อมูลอาชีพหลังสำเร็จการศึกษา
+- ระบบแสดงข้อมูลกิจกรรมเด่นของนักศึกษา
+- ระบบแสดงผลงานของอาจารย์และนักศึกษา
+- ระบบแสดงข้อมูลศิษย์เก่า
+- ระบบแสดงวิดีโอแนะนำหลักสูตร
+- ส่วนติดต่อท้ายเว็บไซต์ (Footer)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## เทคโนโลยีที่ใช้
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Laravel 12
+- PHP 8.2+
+- Bootstrap 5
+- HTML5, CSS3
+- JavaScript
+- SQLite (Development)
+- Font Awesome Icons
+- Google Fonts (Sarabun)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## โครงสร้างไฟล์
 
-## Learning Laravel
+### ไฟล์หลัก
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- `app/Http/Controllers/` - ตัวควบคุมหลักของระบบ
+  - `PublicController.php` - ควบคุมการแสดงผลหน้าเว็บไซต์สาธารณะ
+  - `AuthController.php` - ควบคุมระบบยืนยันตัวตน
+  - `ProgramController.php` - ควบคุมการจัดการข้อมูลหลักสูตร
+  - `NewsController.php` - ควบคุมการจัดการข่าว
+  - `Admin/SliderController.php` - ควบคุมการจัดการสไลเดอร์
+  - `Admin/*Controller.php` - ควบคุมส่วนอื่นๆ ของระบบจัดการ
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- `app/Models/` - แบบจำลองข้อมูล
+  - `Program.php` - ข้อมูลหลักสูตร
+  - `News.php` - ข่าวสาร
+  - `Slider.php` - สไลเดอร์
+  - `Career.php` - อาชีพหลังสำเร็จการศึกษา
+  - `Teacher.php` - ข้อมูลอาจารย์
+  - `Lab.php` - ห้องปฏิบัติการ
+  - `Activity.php` - กิจกรรม
+  - `TeacherWork.php` - ผลงานอาจารย์
+  - `StudentWork.php` - ผลงานนักศึกษา
+  - `Alumni.php` - ข้อมูลศิษย์เก่า
+  - `Video.php` - วิดีโอ
+  - `Footer.php` - ข้อมูลส่วนท้าย
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- `resources/views/` - เทมเพลตของเว็บไซต์
+  - `index.blade.php` - หน้าแรกของเว็บไซต์
+  - `layouts/app.blade.php` - เทมเพลตหลักของระบบแอดมิน
+  - `partials/footer.blade.php` - ส่วนท้ายของเว็บไซต์
+  - `auth/login.blade.php` - หน้าเข้าสู่ระบบ
+  - `programs/edit.blade.php` - หน้าแก้ไขข้อมูลหลักสูตร
+  - `admin/sliders/` - เทมเพลตการจัดการสไลเดอร์
+  - `admin/news/` - เทมเพลตการจัดการข่าว
+  - `admin/*` - เทมเพลตส่วนอื่นๆ ของระบบจัดการ
 
-## Laravel Sponsors
+### โครงสร้างหน้าเว็บไซต์
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. **ส่วนหัว (Header)**  
+   - แสดงข้อความ "ระบบประชาสัมพันธ์หลักสูตรวิศวกรรมซอฟต์แวร์"
+   - ปุ่มเข้าสู่ระบบ/ออกจากระบบ
 
-### Premium Partners
+2. **ส่วนหัวหลัก (Hero Section)**  
+   - พื้นหลังสีแดง (primary color)
+   - แสดงชื่อหลักสูตร (ภาษาไทย/อังกฤษ)
+   - คำอธิบายรายละเอียดของหลักสูตร
+   - ปุ่ม "คู่มือหลักสูตร" และ "แก้ไขหลักสูตร" (สำหรับผู้ดูแลระบบ)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+3. **ส่วนแสดงสไลเดอร์ (Slider Section)**  
+   - แสดงสไลเดอร์ภาพที่ด้านล่างของส่วนหัว
+   - แสดงรายละเอียดของแต่ละสไลด์ (หัวเรื่องและ URL)
+   - ควบคุมด้วยระบบ carousel
 
-## Contributing
+4. **ส่วนภาพรวมหลักสูตร (Program Overview)**  
+   - แสดงข้อมูลสำคัญของหลักสูตร
+     - ชื่อปริญญา
+     - จำนวนหน่วยกิต
+     - ภาษาที่ใช้ในการสอน
+     - ค่าธรรมเนียม
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. **ส่วนอื่นๆ**  
+   - อาชีพหลังสำเร็จการศึกษา
+   - อาจารย์ประจำหลักสูตร
+   - ห้องปฏิบัติการ
+   - ข่าวประชาสัมพันธ์
+   - กิจกรรมเด่นของนักศึกษา
+   - ผลงานของอาจารย์
+   - ผลงานนักศึกษา
+   - ศิษย์เก่าของเรา
+   - วิดีโอแนะนำหลักสูตร
 
-## Code of Conduct
+6. **ส่วนท้าย (Footer)**  
+   - ข้อมูลการติดต่อ
+   - ลิงก์ที่เป็นประโยชน์
+   - ไอคอนโซเชียลมีเดีย
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## ระบบจัดการของผู้ดูแล (Admin Panel)
 
-## Security Vulnerabilities
+### การเข้าถึง
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- URL: `/login`
+- ระบบยืนยันตัวตนแบบ session-based
 
-## License
+### ความสามารถของผู้ดูแล
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# laravel-se67two" 
-"# laravel-se67two" 
-"# laravel-se67two" 
-"# laravel-se67two" 
+1. **จัดการข้อมูลหลักสูตร**  
+   - แก้ไขชื่อหลักสูตร ภาษา และรายละเอียดอื่นๆ
+
+2. **จัดการสไลเดอร์**  
+   - เพิ่ม/แก้ไข/ลบ รูปภาพสไลเดอร์
+   - จัดการลำดับการแสดงของสไลเดอร์
+   - เพิ่ม URL เชื่อมโยงของแต่ละสไลด์
+
+3. **จัดการข่าวสาร**  
+   - เพิ่ม/แก้ไข/ลบ ข่าวสาร
+   - จัดการภาพและลิงก์ของข่าว
+
+4. **จัดการข้อมูลอื่นๆ**  
+   - อาชีพหลังสำเร็จการศึกษา
+   - อาจารย์ประจำหลักสูตร
+   - ห้องปฏิบัติการ
+   - กิจกรรมเด่น
+   - ผลงานอาจารย์/นักศึกษา
+   - ข้อมูลศิษย์เก่า
+   - วิดีโอแนะนำ
+   - ข้อมูลส่วนท้าย (Footer)
+
+## การติดตั้ง
+
+1. ติดตั้ง PHP 8.2+
+2. ติดตั้ง Composer
+3. รันคำสั่ง:
+
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --force
+php artisan db:seed --class=AdminUserSeeder
+php artisan db:seed --class=ProgramSeeder
+npm run dev
+```
+
+4. เริ่มใช้งานเซิร์ฟเวอร์:
+```bash
+php artisan serve
+```
+
+## การใช้งาน
+
+### สำหรับผู้ดูแลระบบ
+
+- เข้าสู่ระบบผ่าน `/login`
+- สามารถจัดการเนื้อหาทั้งหมดผ่านเมนูด้านบนของระบบจัดการ
+
+### สำหรับผู้ใช้งานทั่วไป
+
+- สามารถดูข้อมูลหลักสูตร ข่าวสาร และข้อมูลอื่นๆ ได้ผ่านหน้าแรกของเว็บไซต์
+
+## การพัฒนา
+
+### การเพิ่มคุณลักษณะใหม่
+
+1. สร้าง migration หากมีการเปลี่ยนแปลงโครงสร้างฐานข้อมูล
+2. สร้าง model หากจำเป็น
+3. เพิ่ม route ใน `routes/web.php`
+4. สร้าง controller ใน `app/Http/Controllers/`
+5. สร้าง view ใน `resources/views/`
+6. เพิ่ม test ใน `tests/`
+
+## ผู้พัฒนา
+
+โครงการนี้ถูกพัฒนาขึ้นเพื่อใช้งานในระบบประชาสัมพันธ์หลักสูตรวิศวกรรมซอฟต์แวร์
+
+## ใบอนุญาต
+
+[เพิ่มข้อมูลใบอนุญาตหากมี]

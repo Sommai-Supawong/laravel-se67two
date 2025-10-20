@@ -436,7 +436,7 @@
                     <div style="display:flex;gap:15px;flex-wrap:wrap">
                         <button class="btn btn-guide"><i class="fas fa-book me-2"></i>คู่มือหลักสูตร</button>
                         @auth
-                            <a href="{{ route('program.edit') }}"" class="btn btn-outline-light"><i class="fas fa-edit me-2"></i>แก้ไขหลักสูตร</a>
+                            <a href="{{ route('program.edit') }}" class="btn btn-outline-light"><i class="fas fa-edit me-2"></i>แก้ไขหลักสูตร</a>
                         @endauth
                     </div>
                     @if(isset($updatedAt))
@@ -462,8 +462,8 @@
                 <div class="carousel-inner rounded-3 overflow-hidden">
                     @foreach($sliders as $key => $slider)
                     <div class="carousel-item {{ $key == 0 ? 'active' : '' }}">
-                        <a href="{{ $slider->url }}"" target="_blank">
-                            <img src="{{ $slider->image_url }}" class="d-block w-100" alt="{{ $slider->title }}" style="height: 500px; object-fit: cover;">
+                        <a href="{{ $slider->url }}" target="_blank">
+                            <img src="{{ $slider->image_url }}" class="d-block w-100" alt="{{ $slider->title }}" style="height: 500px; width: 100%; object-fit: cover;">
                         </a>
                         <div class="carousel-caption" style="background: rgba(0, 0, 0, 0.5); padding: 20px; border-radius: 10px; bottom: 0; left: 50%; transform: translateX(-50%); width: 90%;">
                             <h3 class="text-white mb-2">{{ $slider->title }}</h3>
